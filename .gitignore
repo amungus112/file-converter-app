@@ -1,0 +1,41 @@
+# Build results
+bin/
+obj/
+
+# Visual Studio directories
+.vs/
+
+# Rider
+.idea/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Auto-generated files
+*.Generated.cs
+
+# Logs
+*.log
+
+# Test results
+TestResults/
+
+# NuGet packages
+*.nupkg
+*.snupkg
+**/packages/*
+
+# Resharper
+_ReSharper.Caches/
+
+# DotCover
+.idea/.idea.DotSettings
+
+# macOS
+.DS_Store
+
+# Other
+*.swp

@@ -1,0 +1,1 @@
+Place the official Windows ffmpeg binaries (ffmpeg.exe, ffprobe.exe) in this directory when running the conversion manager on Windows.
