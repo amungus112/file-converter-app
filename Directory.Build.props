@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <Company>FileConverter</Company>
+    <Authors>FileConverter</Authors>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <RepositoryUrl>https://github.com/fileconverter/app</RepositoryUrl>
+    <Version Condition="'$(FILECONVERTER_VERSION)' != ''">$(FILECONVERTER_VERSION)</Version>
+    <Version Condition="'$(FILECONVERTER_VERSION)' == ''">$(VersionPrefix)</Version>
+    <AssemblyVersion Condition="'$(Version)' != ''">$(Version)</AssemblyVersion>
+    <AssemblyVersion Condition="'$(Version)' == ''">$(VersionPrefix)</AssemblyVersion>
+    <FileVersion Condition="'$(Version)' != ''">$(Version)</FileVersion>
+    <FileVersion Condition="'$(Version)' == ''">$(VersionPrefix)</FileVersion>
+    <InformationalVersion Condition="'$(Version)' != ''">$(Version)</InformationalVersion>
+    <InformationalVersion Condition="'$(Version)' == ''">$(VersionPrefix)</InformationalVersion>
+  </PropertyGroup>
+</Project>

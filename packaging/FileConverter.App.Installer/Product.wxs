@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Id="$(var.ProductCode)"
+      Name="FileConverter.App"
+      Manufacturer="FileConverter"
+      Version="$(var.ProductVersion)"
+      UpgradeCode="$(var.UpgradeCode)"
+      Language="1033">
+    <MajorUpgrade AllowDowngrades="no" DowngradeErrorMessage="A newer version of FileConverter.App is already installed." />
+    <MediaTemplate CompressionLevel="high" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Feature Id="MainApplication" Title="FileConverter" Level="1" AllowAdvertise="no" TypicalDefault="install">
+      <ComponentRef Id="AppExecutable" />
+      <ComponentGroupRef Id="PublishPayloadGroup" />
+      <ComponentRef Id="StartMenuShortcutComponent" />
+      <ComponentRef Id="DesktopShortcutComponent" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="FileConverter">
+          <Directory Id="FfmpegDirectory" Name="ffmpeg" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="FileConverter" />
+      </Directory>
+      <Directory Id="DesktopFolder" />
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="AppExecutable" Directory="INSTALLFOLDER" Guid="64F428AD-35F0-4E02-8B45-91A462C98C3E">
+      <File Id="MainExe" Source="$(var.PublishDir)\FileConverter.App.exe" KeyPath="yes" />
+      <Icon Id="AppIcon" SourceFile="$(var.AppIcon)" />
+    </Component>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="StartMenuShortcutComponent" Guid="4AF0A3C5-780F-4C22-9B57-F9D88A8EAC2C" Directory="ApplicationProgramsFolder">
+      <Shortcut Id="StartMenuShortcut"
+                Name="FileConverter"
+                Target="[INSTALLFOLDER]FileConverter.App.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon" />
+      <RegistryValue Root="HKCU" Key="Software\\FileConverter\\Installer" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+      <RemoveFolder Id="RemoveStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+    </Component>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="DesktopShortcutComponent" Guid="D765AF7C-1DC1-471F-8C56-D961BC53F5EE" Directory="DesktopFolder">
+      <Shortcut Id="DesktopShortcut"
+                Name="FileConverter"
+                Target="[INSTALLFOLDER]FileConverter.App.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon" />
+      <RegistryValue Root="HKCU" Key="Software\\FileConverter\\Installer" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>

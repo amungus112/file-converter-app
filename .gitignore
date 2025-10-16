@@ -1,0 +1,25 @@
+# Build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.suo
+*.cache
+*.ide
+*.ncrunch*
+*.nupkg
+*.snk
+*.pfx
+TestResult*/
+.nuget/
+.vs/
+.vscode/
+*.swp
+*.DS_Store
+Thumbs.db
+nupkg/
+/dist/
+publish/
+artifacts/
+*.wixpdb
