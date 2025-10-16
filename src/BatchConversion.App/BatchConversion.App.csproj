@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Resources\Colors.xaml" />
+    <None Remove="Resources\Styles.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Colors.xaml" />
+    <Resource Include="Resources\Styles.xaml" />
+  </ItemGroup>
+</Project>
