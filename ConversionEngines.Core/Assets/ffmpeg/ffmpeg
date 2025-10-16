@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Lightweight ffmpeg stub used for offline testing within the repository.
+# It copies the input file to the requested output while mimicking a subset of
+# the ffmpeg CLI surface area that FFmpeg.NET relies on.
+set -euo pipefail
+
+args=("$@")
+argc=$#
+input=""
+output=""
+index=0
+
+while [[ $index -lt $argc ]]; do
+  arg="${args[$index]}"
+  case "$arg" in
+    -i)
+      ((index++))
+      if [[ $index -ge $argc ]]; then
+        echo "stub ffmpeg: -i flag provided without input" >&2
+        exit 1
+      fi
+      input="${args[$index]}"
+      ;;
+    -y|-hide_banner|-loglevel|-v|-vn|-an|-sn)
+      # Ignored flags
+      ;;
+    -* )
+      # Best-effort swallow the following argument when it is not another flag
+      if [[ $index -lt $((argc - 1)) ]]; then
+        next="${args[$((index + 1))]}"
+        if [[ ! "$next" =~ ^- ]]; then
+          ((index++))
+        fi
+      fi
+      ;;
+    *)
+      output="$arg"
+      ;;
+  esac
+  ((index++))
+done
+
+if [[ -z "$input" ]]; then
+  echo "stub ffmpeg: input is required" >&2
+  exit 1
+fi
+
+if [[ -z "$output" ]]; then
+  echo "stub ffmpeg: output is required" >&2
+  exit 1
+fi
+
+mkdir -p "$(dirname "$output")"
+cp "$input" "$output"
+exit 0
