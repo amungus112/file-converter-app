@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="PrimaryColor">#FF3A6EA5</Color>
+    <Color x:Key="PrimaryDarkColor">#FF274D73</Color>
+    <Color x:Key="AccentColor">#FF5DB888</Color>
+    <Color x:Key="AccentDarkColor">#FF3E7B5C</Color>
+    <Color x:Key="BackgroundLayerColor">#FFF5F7FA</Color>
+    <Color x:Key="PanelBackgroundColor">#FFFFFFFF</Color>
+    <Color x:Key="PanelBorderColor">#FFCBD5E1</Color>
+    <Color x:Key="TextPrimaryColor">#FF1F2937</Color>
+    <Color x:Key="TextSecondaryColor">#FF4B5563</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDarkColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="AccentDarkBrush" Color="{StaticResource AccentDarkColor}" />
+    <SolidColorBrush x:Key="LayerBackgroundBrush" Color="{StaticResource BackgroundLayerColor}" />
+    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource PanelBackgroundColor}" />
+    <SolidColorBrush x:Key="PanelBorderBrush" Color="{StaticResource PanelBorderColor}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+</ResourceDictionary>
