@@ -1,0 +1,45 @@
+<Project Sdk="WixToolset.Sdk/4.0.4">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <TargetName>FileConverter.App.Setup</TargetName>
+    <DefineConstants>
+      ProductCode=$(ProductCode);
+      UpgradeCode=$(UpgradeCode);
+      ProductVersion=$(ProductVersion);
+      PublishDir=$(FileConverterPublishDir);
+      AppIcon=$(AppIconPath)
+    </DefineConstants>
+    <FileConverterPublishDir Condition="'$(FileConverterPublishDir)' == ''">$(MSBuildProjectDirectory)\..\..\dist\publish\FileConverter.App</FileConverterPublishDir>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">1.0.0</ProductVersion>
+    <ProductCode Condition="'$(ProductCode)' == ''">B5F0C8C7-1F37-4D1B-8CA8-4F82CCA0E2B4</ProductCode>
+    <UpgradeCode Condition="'$(UpgradeCode)' == ''">23F3C43F-087C-4776-9021-311116ABA5D6</UpgradeCode>
+    <AppIconPath Condition="'$(AppIconPath)' == ''">$(MSBuildProjectDirectory)\..\..\Assets\icon.ico</AppIconPath>
+    <Platform>x64</Platform>
+    <SuppressValidateProductId>true</SuppressValidateProductId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Product.wxs" />
+    <Compile Include="GeneratedPayload.wxs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <WixVariable Include="ProductCode" Value="$(ProductCode)" />
+    <WixVariable Include="UpgradeCode" Value="$(UpgradeCode)" />
+    <WixVariable Include="ProductVersion" Value="$(ProductVersion)" />
+    <WixVariable Include="PublishDir" Value="$(FileConverterPublishDir)" />
+    <WixVariable Include="AppIcon" Value="$(AppIconPath)" />
+  </ItemGroup>
+
+  <Target Name="EnsureDistDirectories" BeforeTargets="Build">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\..\..\dist\installer" />
+    <MakeDir Directories="$(FileConverterPublishDir)" />
+  </Target>
+
+  <Target Name="CopyInstaller" AfterTargets="Build">
+    <ItemGroup>
+      <GeneratedInstaller Include="$(OutputPath)$(TargetName).msi" />
+    </ItemGroup>
+    <Copy SourceFiles="@(GeneratedInstaller)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\dist\installer" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
