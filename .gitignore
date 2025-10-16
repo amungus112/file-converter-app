@@ -1,0 +1,24 @@
+# Build directories
+/dist/
+/publish/
+/cache/
+/bin/
+/obj/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userprefs
+*.log
+*.tmp
+*.bak
+*.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+/.vs/
+*.msi
+*.exe
+*.7z
+*.zip
+*.ps1~
