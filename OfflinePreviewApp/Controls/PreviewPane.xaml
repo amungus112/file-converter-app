@@ -1,0 +1,94 @@
+<UserControl x:Class="OfflinePreviewApp.Controls.PreviewPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:models="clr-namespace:OfflinePreviewApp.Models"
+             mc:Ignorable="d"
+             d:DesignHeight="400"
+             d:DesignWidth="600">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+
+        <Style x:Key="ImageVisibilityStyle" TargetType="FrameworkElement">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CurrentResult.Kind}" Value="{x:Static models:PreviewKind.Image}">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="MediaVisibilityStyle" TargetType="FrameworkElement">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CurrentResult.Kind}" Value="{x:Static models:PreviewKind.MediaClip}">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="MetadataVisibilityStyle" TargetType="FrameworkElement">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CurrentResult.Kind}" Value="{x:Static models:PreviewKind.Metadata}">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding CurrentResult.Kind}" Value="{x:Static models:PreviewKind.Text}">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="UnsupportedVisibilityStyle" TargetType="FrameworkElement">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasUnsupportedPreview}" Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="16" Background="White" SnapsToDevicePixels="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Vertical" Grid.Row="0" Margin="0,0,0,12">
+                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="18" />
+                <TextBlock Text="{Binding Subtitle}" Foreground="#666" Margin="0,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Grid Grid.Row="1">
+                <Border Background="#FAFAFA" BorderBrush="#EEE" BorderThickness="1" CornerRadius="4">
+                    <Grid>
+                        <Image Source="{Binding CurrentResult.ImagePath}" Stretch="Uniform" Style="{StaticResource ImageVisibilityStyle}" />
+                        <MediaElement x:Name="MediaPreview"
+                                      LoadedBehavior="Manual"
+                                      UnloadedBehavior="Stop"
+                                      Stretch="Uniform"
+                                      Style="{StaticResource MediaVisibilityStyle}"
+                                      MediaOpened="MediaPreview_MediaOpened"
+                                      MediaEnded="MediaPreview_MediaEnded" />
+                        <ScrollViewer Style="{StaticResource MetadataVisibilityStyle}" Padding="12">
+                            <TextBlock Text="{Binding CurrentResult.Description}" TextWrapping="Wrap" />
+                        </ScrollViewer>
+                        <StackPanel Style="{StaticResource UnsupportedVisibilityStyle}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="Preview not available" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding UnsupportedMessage}" Foreground="#777" TextWrapping="Wrap" Margin="0,6,0,0" TextAlignment="Center" Width="280" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,12,0,0">
+                <ProgressBar Width="120" Height="6" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibility}}" />
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#666" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
