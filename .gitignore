@@ -1,0 +1,39 @@
+# Build results
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+*.userprefs
+*.tmp
+*.tmp_proj
+*.log
+*.tlog
+*.pidb
+*.svclog
+*.dbmdl
+*.pyc
+*.pyo
+*.pdb
+*.cache
+*.vs/
+
+# Visual Studio
+.vs/
+
+# Rider/JB
+.idea/
+*.sln.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Installer specific
+installer/output/
+third_party/**
+!third_party/
+!third_party/README.md
+runtime/**
+!runtime/
+!runtime/README.md
