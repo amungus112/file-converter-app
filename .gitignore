@@ -1,0 +1,43 @@
+# Compiled binaries
+bin/
+obj/
+artifacts/
+**/bin/
+**/obj/
+
+# Visual Studio user-specific files
+.vs/
+*.user
+*.userosscache
+*.suo
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Build outputs
+publish/
+installer/Output/
+installer/Debug/
+installer/Release/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets
+*.pfx
+*.snk
+
+# Dependency cache
+packages/
+.nuget/
+
+# Downloaded payloads
+third_party/downloads/
+third_party/ffmpeg/*
+!third_party/ffmpeg/.gitkeep
+third_party/vcredist/VC_redist.x64.exe
