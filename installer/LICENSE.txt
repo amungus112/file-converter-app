@@ -1,0 +1,5 @@
+FileConverter
+Copyright (c) 2024 FileConverter Team
+
+By installing this software you agree to use it at your own risk and you acknowledge
+that all third-party dependencies are subject to their respective licenses.
